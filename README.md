@@ -38,29 +38,13 @@ ekupi-tests/
 │   ├── TC05_promjenaKolicineKorpa.spec.js      # BVA testovi
 │   ├── TC06_uklanjanjeIzKorpe.spec.js
 │   ├── TC07_prijavaKorisnika.spec.js
-│   ├── TC08_dodavanjeUWishlist.spec.js
-│   ├── TC09_uklanjanjeIzWishliste.spec.js
+│   ├── TC08_azuriranjePodataka.spec.js
+│   ├── TC09_povijestNarudzbi.spec.js
 │   └── TC10_navigacijaKategorije.spec.js
 ├── screenshots/              # Screenshotovi grešaka
 ├── package.json
 └── README.md
 ```
-
-## Testni slučajevi
-
-| TC#  | Naziv                   | Opis                                                               |
-| ---- | ----------------------- | ------------------------------------------------------------------ |
-| TC01 | Pretraga proizvoda      | Testira funkcionalnost pretrage sa validnim i nevalidnim pojmovima |
-| TC02 | Filtriranje rezultata   | Testira sortiranje po cijeni i filtriranje po brendu               |
-| TC03 | Pregled detalja         | Testira prikaz informacija, specifikacija i slika proizvoda        |
-| TC04 | Dodavanje u korpu       | Testira dodavanje proizvoda u korpu                                |
-| TC05 | Promjena količine (BVA) | Boundary Value Analysis testovi za količinu u korpi                |
-| TC06 | Uklanjanje iz korpe     | Testira uklanjanje pojedinačnih i svih proizvoda                   |
-| TC07 | Prijava korisnika       | Testira login sa validnim i nevalidnim kredencijalima              |
-| TC08 | Dodavanje u wishlist    | Testira dodavanje proizvoda u listu želja                          |
-| TC09 | Uklanjanje iz wishliste | Testira uklanjanje proizvoda iz liste želja                        |
-| TC10 | Navigacija              | Testira navigaciju po kategorijama i breadcrumb                    |
-
 ## Preduvjeti
 
 1. **Node.js** (v16 ili novije)
@@ -91,8 +75,8 @@ npm run test:tc04    # Dodavanje u korpu
 npm run test:tc05    # BVA testovi količine
 npm run test:tc06    # Uklanjanje iz korpe
 npm run test:tc07    # Prijava
-npm run test:tc08    # Dodavanje u wishlist
-npm run test:tc09    # Uklanjanje iz wishliste
+npm run test:tc08    # Azuriranje podataka
+npm run test:tc09    # Povijest narudzbi
 npm run test:tc10    # Navigacija
 ```
 
@@ -103,42 +87,18 @@ Testni kredencijali (definirani u `helpers/testSetup.js`):
 - Email: `visevaj332@icousd.com`
 - Lozinka: `SRrGciwbfg8!tnx`
 
-## Tehnike testiranja implementirane
-
-### 1. Boundary Value Analysis (BVA)
-
-Implementirano u TC05 za testiranje količine proizvoda:
-
-- Minimalna količina (1) - donja granica
-- Količina 0 - ispod donje granice
-- Negativne vrijednosti (-1)
-- Povećanje količine (2+)
-
-### 2. Equivalence Partitioning
-
-Korišteno u svim testovima za podjelu ulaznih podataka na:
-
-- Validne ulaze
-- Nevalidne ulaze
-
-### 3. Decision Table Testing
-
-Implementirano kroz različite kombinacije uslova u testovima prijave i korpe.
-
 ## Važne napomene
 
-1. **Relativni lokatori**: Svi testovi koriste relativne CSS selektore i XPath izraze umjesto apsolutnih putanja.
-
-2. **Setup/Teardown**: Zajednički helper modul (`testSetup.js`) sadrži:
+1. **Setup/Teardown**: Zajednički helper modul (`testSetup.js`) sadrži:
 
    - Inicijalizaciju WebDriver-a
    - Zatvaranje browser-a
    - Helper funkcije za čekanje elemenata
    - Funkcije za screenshot na grešku
 
-3. **Asertacije**: Svaki test ima jasne `assert` provjere koje određuju prolaz/pad testa.
+2. **Asertacije**: Svaki test ima jasne `assert` provjere koje određuju prolaz/pad testa.
 
-4. **Screenshot na grešku**: Pri svakoj grešci automatski se snima screenshot u `screenshots/` folder.
+3. **Screenshot na grešku**: Pri svakoj grešci automatski se snima screenshot u `screenshots/` folder.
 
 ## Greške i problemi
 
